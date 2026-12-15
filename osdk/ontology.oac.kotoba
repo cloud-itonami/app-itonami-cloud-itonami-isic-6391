@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6391
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communitynewswireservice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6391")
+  (:iri-base "https://itonami.cloud/ns/community-news-wire-service#")
+
+  (class :community-news-wire-service/StoryIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:community-news-wire-service/DomainGovernedArtifact])
+    (:primary-key :community-news-wire-service/entityId)
+    (:required [:community-news-wire-service/entityId :community-news-wire-service/headline :community-news-wire-service/bodyDraft :community-news-wire-service/submittedAt :community-news-wire-service/priorityLevel :community-news-wire-service/isUrgent])
+    (:invariant "A StoryIntake must transition through triage, sourcing, screening, and distribution phases in order; no distribution may occur before legal")
+    (:meaning "governor"))
+
+  (class :community-news-wire-service/SourceVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:community-news-wire-service/DomainGovernedArtifact])
+    (:primary-key :community-news-wire-service/entityId)
+    (:required [:community-news-wire-service/entityId :community-news-wire-service/sourceName :community-news-wire-service/verificationStatus :community-news-wire-service/confidenceScore :community-news-wire-service/verifiedAt :community-news-wire-service/isVerified])
+    (:invariant "A story cannot be distributed unless at least one SourceVerification record has a verified status with confidenceScore >= 0.8.")
+    (:meaning "advisor"))
+
+  (class :community-news-wire-service/LegalSensitivityScreen
+    (:extends [:kotoba/Resource])
+    (:implements [:community-news-wire-service/DomainGovernedArtifact])
+    (:primary-key :community-news-wire-service/entityId)
+    (:required [:community-news-wire-service/entityId :community-news-wire-service/riskCategory :community-news-wire-service/screeningResult :community-news-wire-service/reviewerId :community-news-wire-service/screenedAt :community-news-wire-service/isCleared])
+    (:invariant "No DistributionRecord may be created for a StoryIntake whose LegalSensitivityScreen screeningResult is not 'cleared'.")
+    (:meaning "governor"))
+
+  (class :community-news-wire-service/DistributionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-news-wire-service/DomainGovernedArtifact])
+    (:primary-key :community-news-wire-service/entityId)
+    (:required [:community-news-wire-service/entityId :community-news-wire-service/outletName :community-news-wire-service/distributionChannel :community-news-wire-service/distributedAt :community-news-wire-service/subscriberCount :community-news-wire-service/isActive])
+    (:invariant "When a CorrectionRetraction is issued, all associated DistributionRecords must be flagged for retraction within the same transactional bound")
+    (:meaning "actor"))
+
+  (class :community-news-wire-service/CorrectionRetraction
+    (:extends [:kotoba/Resource])
+    (:implements [:community-news-wire-service/DomainGovernedArtifact])
+    (:primary-key :community-news-wire-service/entityId)
+    (:required [:community-news-wire-service/entityId :community-news-wire-service/correctionType :community-news-wire-service/reason :community-news-wire-service/issuedAt :community-news-wire-service/affectedOutlets :community-news-wire-service/isPublished])
+    (:invariant "Story actions require an assigned WireDeskOperator with isOnDuty set to true at the time of action execution.")
+    (:meaning "advisor"))
+
+  (class :community-news-wire-service/WireDeskOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:community-news-wire-service/DomainGovernedArtifact])
+    (:primary-key :community-news-wire-service/entityId)
+    (:required [:community-news-wire-service/entityId :community-news-wire-service/operatorName :community-news-wire-service/role :community-news-wire-service/shiftStart :community-news-wire-service/storiesHandled :community-news-wire-service/isOnDuty])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An operator or editor responsible for managing the news wire desk."))
+
+  (relation :community-news-wire-service/storyHasSourceVerification
+    (:from :community-news-wire-service/StoryIntake)
+    (:to :community-news-wire-service/SourceVerification)
+    (:foreign-key :community-news-wire-service/entityId))
+
+  (relation :community-news-wire-service/storyHasLegalScreen
+    (:from :community-news-wire-service/StoryIntake)
+    (:to :community-news-wire-service/LegalSensitivityScreen)
+    (:foreign-key :community-news-wire-service/entityId))
+
+  (relation :community-news-wire-service/storyHasDistribution
+    (:from :community-news-wire-service/StoryIntake)
+    (:to :community-news-wire-service/DistributionRecord)
+    (:foreign-key :community-news-wire-service/entityId))
+
+  (relation :community-news-wire-service/distributionHasCorrection
+    (:from :community-news-wire-service/DistributionRecord)
+    (:to :community-news-wire-service/CorrectionRetraction)
+    (:foreign-key :community-news-wire-service/entityId))
+
+  (relation :community-news-wire-service/operatorManagesStory
+    (:from :community-news-wire-service/WireDeskOperator)
+    (:to :community-news-wire-service/StoryIntake)
+    (:foreign-key :community-news-wire-service/entityId))
+
+  (action :community-news-wire-service/submit-story-intake
+    (:target :community-news-wire-service/StoryIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new story intake record from an incoming submission."))
+
+  (action :community-news-wire-service/verify-source
+    (:target :community-news-wire-service/SourceVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a source verification record as verified or disputed."))
+
+  (action :community-news-wire-service/screen-legal-sensitivity
+    (:target :community-news-wire-service/LegalSensitivityScreen)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Perform or update a legal sensitivity screening on a story."))
+
+  (action :community-news-wire-service/distribute-story
+    (:target :community-news-wire-service/DistributionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a distribution record to push a cleared story to a subscribing outlet."))
+
+  (action :community-news-wire-service/issue-correction
+    (:target :community-news-wire-service/CorrectionRetraction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a correction or retraction record for a previously distributed story."))
+
+  (action :community-news-wire-service/assign-operator
+    (:target :community-news-wire-service/WireDeskOperator)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign a wire desk operator to manage a story intake."))
+
+)

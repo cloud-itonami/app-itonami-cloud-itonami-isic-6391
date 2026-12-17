@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SourceVerification } from './SourceVerification.js';
-import type { LegalSensitivityScreen } from './LegalSensitivityScreen.js';
-import type { DistributionRecord } from './DistributionRecord.js';
-import type { WireDeskOperator } from './WireDeskOperator.js';
+import type { Isic6391ConceptNode } from './Isic6391ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,35 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StoryIntake {
+export namespace Isic6391CrosswalkEdge {
   export type PropertyKeys =
-    | 'bodyDraft'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'headline'
-    | 'isUrgent'
-    | 'priorityLevel'
-    | 'submittedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly distributions: DistributionRecord.ObjectSet;
-    readonly legalScreens: LegalSensitivityScreen.ObjectSet;
-    readonly operator: $SingleLinkAccessor<WireDeskOperator>;
-    readonly sourceVerifications: SourceVerification.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6391ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BodyDraft'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bodyDraft: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +58,15 @@ export namespace StoryIntake {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,27 +82,33 @@ export namespace StoryIntake {
     /**
      *   property status: active
      *
-     *   display name: 'Headline'
+     *   display name: 'MappingRelation'
      */
-    readonly headline: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsUrgent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isUrgent: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PriorityLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly priorityLevel: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,35 +124,35 @@ export namespace StoryIntake {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StoryIntake, StoryIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6391CrosswalkEdge, Isic6391CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StoryIntake.Props = keyof StoryIntake.Props,
-  > = $Osdk.Instance<StoryIntake, OPTIONS, K>;
+    K extends keyof Isic6391CrosswalkEdge.Props = keyof Isic6391CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6391CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StoryIntake.Props = keyof StoryIntake.Props,
+    K extends keyof Isic6391CrosswalkEdge.Props = keyof Isic6391CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StoryIntake extends $ObjectTypeDefinition {
+export interface Isic6391CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StoryIntake';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6391CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StoryIntake.ObjectSet;
-    props: StoryIntake.Props;
-    linksType: StoryIntake.Links;
-    strictProps: StoryIntake.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'StoryIntake';
-    description: 'A raw incoming story submission awaiting triage and sourcing.';
-    displayName: 'Story Intake';
+    objectSet: Isic6391CrosswalkEdge.ObjectSet;
+    props: Isic6391CrosswalkEdge.Props;
+    linksType: Isic6391CrosswalkEdge.Links;
+    strictProps: Isic6391CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6391CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6391 concepts to external registries.';
+    displayName: 'ISIC-6391 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -152,27 +160,30 @@ export interface StoryIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      distributions: $ObjectMetadata.Link<DistributionRecord, true>;
-      legalScreens: $ObjectMetadata.Link<LegalSensitivityScreen, true>;
-      operator: $ObjectMetadata.Link<WireDeskOperator, false>;
-      sourceVerifications: $ObjectMetadata.Link<SourceVerification, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic6391ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BodyDraft'
+       *   display name: 'CanonicalTargetId'
        */
-      bodyDraft: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +193,15 @@ export interface StoryIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,27 +217,33 @@ export interface StoryIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Headline'
+       *   display name: 'MappingRelation'
        */
-      headline: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsUrgent'
+       *   display name: 'OntologyVerificationState'
        */
-      isUrgent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PriorityLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      priorityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'TargetConceptCode'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,21 +257,21 @@ export interface StoryIntake extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.StoryIntake';
+    rid: 'ri.Isic6391CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StoryIntake = {
+export const Isic6391CrosswalkEdge = {
   type: 'object',
-  apiName: 'StoryIntake',
+  apiName: 'Isic6391CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StoryIntake',
+    rid: 'ri.Isic6391CrosswalkEdge',
   },
-} satisfies StoryIntake & { internalDoNotUseMetadata: { rid: string } } as StoryIntake;
+} satisfies Isic6391CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6391CrosswalkEdge;

@@ -1,23 +1,16 @@
-export {
-  assignOperator,
-  distributeStory,
-  issueCorrection,
-  screenLegalSensitivity,
-  submitStoryIntake,
-  verifySource,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CorrectionRetraction,
-  DistributionRecord,
-  LegalSensitivityScreen,
-  SourceVerification,
-  StoryIntake,
-  WireDeskOperator,
+  RepositoryAnchor,
+  Isic6391ConceptNode,
+  Isic6391CrosswalkEdge,
+  Isic6391Receipt,
+  Isic6391SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

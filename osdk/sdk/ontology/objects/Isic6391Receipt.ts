@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StoryIntake } from './StoryIntake.js';
+import type { Isic6391SchemeEntry } from './Isic6391SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SourceVerification {
+export namespace Isic6391Receipt {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'sourceName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationStatus'
     | 'verifiedAt';
 
   export interface Links {
-    readonly storyIntake: $SingleLinkAccessor<StoryIntake>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6391SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace SourceVerification {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,15 +70,39 @@ export namespace SourceVerification {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceName'
+     *   display name: 'ReceiptId'
      */
-    readonly sourceName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -98,47 +118,41 @@ export namespace SourceVerification {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationStatus'
-     */
-    readonly verificationStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'VerifiedAt'
      */
     readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SourceVerification, SourceVerification.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6391Receipt, Isic6391Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SourceVerification.Props = keyof SourceVerification.Props,
-  > = $Osdk.Instance<SourceVerification, OPTIONS, K>;
+    K extends keyof Isic6391Receipt.Props = keyof Isic6391Receipt.Props,
+  > = $Osdk.Instance<Isic6391Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SourceVerification.Props = keyof SourceVerification.Props,
+    K extends keyof Isic6391Receipt.Props = keyof Isic6391Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SourceVerification extends $ObjectTypeDefinition {
+export interface Isic6391Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SourceVerification';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6391Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SourceVerification.ObjectSet;
-    props: SourceVerification.Props;
-    linksType: SourceVerification.Links;
-    strictProps: SourceVerification.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SourceVerification';
-    description: 'A verification record tracking fact-checking and sourcing for a story.';
-    displayName: 'Source Verification';
+    objectSet: Isic6391Receipt.ObjectSet;
+    props: Isic6391Receipt.Props;
+    linksType: Isic6391Receipt.Links;
+    strictProps: Isic6391Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6391Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6391.';
+    displayName: 'ISIC-6391 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface SourceVerification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      storyIntake: $ObjectMetadata.Link<StoryIntake, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic6391SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface SourceVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,15 +205,39 @@ export interface SourceVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceName'
+       *   display name: 'ReceiptId'
        */
-      sourceName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,31 +253,25 @@ export interface SourceVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationStatus'
-       */
-      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'VerifiedAt'
        */
       verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SourceVerification';
+    rid: 'ri.Isic6391Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SourceVerification = {
+export const Isic6391Receipt = {
   type: 'object',
-  apiName: 'SourceVerification',
+  apiName: 'Isic6391Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SourceVerification',
+    rid: 'ri.Isic6391Receipt',
   },
-} satisfies SourceVerification & { internalDoNotUseMetadata: { rid: string } } as SourceVerification;
+} satisfies Isic6391Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6391Receipt;

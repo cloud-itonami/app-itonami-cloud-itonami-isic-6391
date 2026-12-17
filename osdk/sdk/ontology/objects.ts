@@ -1,6 +1,6 @@
-export { CorrectionRetraction } from './objects/CorrectionRetraction.js';
-export { DistributionRecord } from './objects/DistributionRecord.js';
-export { LegalSensitivityScreen } from './objects/LegalSensitivityScreen.js';
-export { SourceVerification } from './objects/SourceVerification.js';
-export { StoryIntake } from './objects/StoryIntake.js';
-export { WireDeskOperator } from './objects/WireDeskOperator.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic6391ConceptNode } from './objects/Isic6391ConceptNode.js';
+export { Isic6391CrosswalkEdge } from './objects/Isic6391CrosswalkEdge.js';
+export { Isic6391Receipt } from './objects/Isic6391Receipt.js';
+export { Isic6391SchemeEntry } from './objects/Isic6391SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
